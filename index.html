@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelReplay — 16×16 Pixel Art Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio">
+    <header class="studio-header">
+      <div>
+        <h1>PIXELREPLAY // 16×16</h1>
+        <p>DOM Grid Pixel Studio with Time-Lapse Replay</p>
+      </div>
+      <span id="status-badge" class="badge">READY</span>
+    </header>
+
+    <section class="toolbar" aria-label="Drawing Tools and Controls">
+      <div class="tool-group">
+        <button type="button" class="tool-btn active" data-tool="brush" title="Brush (B)">Brush</button>
+        <button type="button" class="tool-btn" data-tool="fill" title="Flood Fill (G)">Bucket</button>
+        <button type="button" class="tool-btn" data-tool="eraser" title="Eraser (E)">Eraser</button>
+      </div>
+
+      <div class="palette-group" id="palette" aria-label="Color Palette"></div>
+
+      <label class="color-picker-wrap" title="Custom Color">
+        <span>Custom</span>
+        <input type="color" id="custom-color" value="#ff5722" />
+      </label>
+    </section>
+
+    <section class="toolbar secondary-bar" aria-label="History and Replay Controls">
+      <div class="tool-group">
+        <button type="button" id="undo-btn" title="Undo (Ctrl+Z)" disabled>Undo</button>
+        <button type="button" id="redo-btn" title="Redo (Ctrl+Y)" disabled>Redo</button>
+        <button type="button" id="clear-btn" class="danger">Clear Board</button>
+      </div>
+
+      <div class="tool-group">
+        <button type="button" id="replay-btn" class="accent">▶ Replay</button>
+        <label for="speed-select" class="sr-only">Replay Speed</label>
+        <select id="speed-select" aria-label="Replay Speed">
+          <option value="1">1x</option>
+          <option value="2" selected>2x</option>
+          <option value="4">4x</option>
+        </select>
+        <button type="button" id="export-btn">Export PNG</button>
+      </div>
+    </section>
+
+    <section class="canvas-wrapper">
+      <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="16 by 16 pixel art grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
